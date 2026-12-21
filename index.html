@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Картофельная кухня — кулинарный портал для любителей картофеля.">
+  <meta name="theme-color" content="#174a91">
+  <title>Картофельная кухня — регистрация</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Картофельная кухня — на главную">
+        <img src="assets/logo.webp" alt="Картофельная кухня — фирменный знак">
+      </a>
+      <div class="header-caption">
+        <span class="header-caption__dot" aria-hidden="true"></span>
+        Кулинария с душой и картошкой
+      </div>
+    </header>
+
+    <main class="main-card" id="registration-page">
+      <section class="visual-panel" aria-label="О проекте Картофельная кухня">
+        <img class="visual-panel__image" src="assets/register.webp" alt="Кот в деловом костюме работает за ноутбуком">
+        <div class="visual-panel__copy">
+          <p class="eyebrow">Добро пожаловать на кухню</p>
+          <h1>Вкус начинается<br>с картошки!</h1>
+          <p>Создайте аккаунт, чтобы стать частью нашей картофельной кухни.</p>
+        </div>
+        <div class="visual-panel__footnote">
+          <span class="paw-mark" aria-hidden="true">●</span>
+          Удобно. Понятно. По-кошачьи.
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <div class="form-heading">
+          <p class="eyebrow">Добро пожаловать</p>
+          <h2>Регистрация</h2>
+          <p class="form-subtitle">Заполните данные, чтобы создать личный кабинет.</p>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <div class="field-grid">
+            <div class="field" data-field="login">
+              <label for="login">Логин</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">♙</span>
+                <input id="login" name="login" type="text" autocomplete="username"
+                  placeholder="Например, barsik_01" minlength="3" maxlength="24" required>
+                <span class="field-state" aria-hidden="true"></span>
+              </div>
+              <p class="field-error" id="login-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="email">Электронная почта</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">✉</span>
+                <input id="email" name="email" type="email" autocomplete="email"
+                  placeholder="cat@example.com" required>
+                <span class="field-state" aria-hidden="true"></span>
+              </div>
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+              <div class="email-actions">
+                <button class="button button--outline button--small" id="email-verify-button" type="button">
+                  Подтвердить почту
+                </button>
+                <span class="email-status" id="email-status" aria-live="polite">Почта ещё не подтверждена</span>
+              </div>
+              <div class="verification-box" id="verification-box" hidden>
+                <label for="verification-code">Код подтверждения</label>
+                <div class="input-wrap">
+                  <input id="verification-code" name="verification-code" type="text" inputmode="numeric"
+                    autocomplete="one-time-code" maxlength="6" placeholder="6 цифр">
+                  <button class="button button--outline button--small" id="check-code-button" type="button">Проверить код</button>
+                </div>
+                <p class="verification-note" id="verification-note"></p>
+                <p class="demo-code" id="demo-code" hidden></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="password">
+              <label for="password">Пароль</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">●</span>
+                <input id="password" name="password" type="password" autocomplete="new-password"
+                  placeholder="Придумайте пароль" required>
+                <span class="field-state" aria-hidden="true"></span>
+              </div>
+              <p class="field-hint">Не менее 8 символов, заглавная и строчная буквы, цифра.</p>
+              <p class="field-error" id="password-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="confirm-password">
+              <label for="confirm-password">Повторите пароль</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">●</span>
+                <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password"
+                  placeholder="Введите пароль ещё раз" required>
+                <span class="field-state" aria-hidden="true"></span>
+              </div>
+              <p class="field-error" id="confirm-password-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="captcha-block" id="captcha-block">
+            <label class="captcha-label" for="not-robot">
+              <input id="not-robot" name="not-robot" type="checkbox">
+              <span class="custom-checkbox" aria-hidden="true"></span>
+              <span class="captcha-label__text">Я не робот</span>
+            </label>
+            <div class="captcha-mark" aria-hidden="true">
+              <span class="captcha-mark__symbol">✓</span>
+              <span>Проверка</span>
+            </div>
+          </div>
+          <p class="field-error captcha-error" id="captcha-error" aria-live="polite"></p>
+          <p class="captcha-note">Учебная проверка: для настоящей защиты от ботов нужен внешний CAPTCHA-сервис.</p>
+
+          <button class="button button--primary submit-button" type="submit">
+            Зарегистрироваться
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="form-legal">Продолжая, вы создаёте демонстрационный аккаунт проекта «Картофельная кухня».</p>
+      </section>
+    </main>
+
+    <main class="main-card account-card" id="account-page" hidden>
+      <section class="account-content">
+        <div class="success-symbol" aria-hidden="true">✓</div>
+        <p class="eyebrow">Картофельная кухня · личный кабинет</p>
+        <h1>Регистрация завершена</h1>
+        <p class="account-intro">Данные из формы переданы на эту страницу через <code>sessionStorage</code>.</p>
+        <div class="account-details" id="account-details">
+          <div class="account-detail">
+            <span>Логин</span>
+            <strong id="account-login">—</strong>
+          </div>
+          <div class="account-detail">
+            <span>Электронная почта</span>
+            <strong id="account-email">—</strong>
+          </div>
+          <div class="account-detail">
+            <span>Дата регистрации</span>
+            <strong id="account-date">—</strong>
+          </div>
+        </div>
+        <p class="security-note">Пароль намеренно не сохраняется в хранилище браузера.</p>
+        <a class="button button--primary account-back" href="index.html">Вернуться на главную</a>
+      </section>
+      <aside class="account-aside">
+        <img src="assets/register.webp" alt="Котослуги — помощник в делах">
+        <p>Документы в порядке — можно мурлыкать спокойно.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <span>© Картофельная кухня</span>
+      <span>Приготовлено с любовью!</span>
+    </footer>
+  </div>
+</body>
+</html>
